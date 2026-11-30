@@ -1,6 +1,8 @@
 "use strict";
-
-fetch("fotos.csv")
+const params = new URLSearchParams(window.location.search);
+const archivo = params.get("archfoto"); // "fotos.csv"
+/* fetch("fotos.csv") */
+fetch(archivo)
     .then(response => {
 
         if (!response.ok) {

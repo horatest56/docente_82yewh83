@@ -1,0 +1,196 @@
+<!--- 
+https://www.smartmenus.org/docs/
+El EJEMPLO : https://github.com/vadikom/smartmenus
+Y yo lo baje en: \download\manuales\smartmenu
+--->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BLOG General (hsw)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SmartMenus core CSS (required) -->
+  <link href='smartmenu/css/sm-core-css.css' rel='stylesheet' type='text/css' />
+
+<!-- "sm-blue" menu theme (optional, you can use your own CSS, too) -->
+ <link href='smartmenu/css/sm-blue/sm-blue.css' rel='stylesheet' type='text/css' />
+ <link href='smartmenu/css/sm-mint/sm-mint.css' rel='stylesheet' type='text/css' />  
+ <link href='smartmenu/css/sm-simple/sm-simple.css' rel='stylesheet' type='text/css' />  
+  <!-- <link type="text/css" media="all" rel="stylesheet" href="{{ url_for('static', filename='css/009_style_QH5.css') }}">  -->
+ <link href='css/009_style_QH5.css' media="all" rel='stylesheet' type='text/css' />
+  <script src="js/varios07.js"></script>
+      <script>
+        var x=1;
+      </script>  
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  font-size: 17px;
+}
+
+.container {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.container img {vertical-align: middle;}
+
+.listahsw5 {
+  opacity:0.3;
+}
+
+.listahsw7 {
+  opacity:1;
+  color: yellow;
+}
+
+
+.container .content {
+  position: absolute;
+  bottom: 0;
+  background: rgb(0, 0, 0); /* Fallback color */
+  background: rgba(0, 0, 0, 0.5); /* Black background with 0.5 opacity */
+  color: #f1f1f1;
+  width: 100%;
+  padding: 20px;
+}
+</style>
+
+</head>
+
+<!---
+<body>
+<div style="background:yellow;padding:2px">
+  <h4 id="txtcookie" style="text-align:center"></h4>
+</div>
+<h6 id="txtcookie" style="text-align:center"></h6> </p>
+--->
+
+
+<!-- Header -->
+<div class="header">
+  <h2>BLOG General (hsw)</h2>
+</div>
+
+<!--- <p id="txtcookie">  </p> 
+<script>
+document.getElementById("txtcookie").innerHTML="Habilitacion COOKIES: " + navigator.cookieEnabled;
+</script>
+-->
+
+
+ <nav id="main-nav">
+<ul id="main-menu" class="sm sm-mint">
+  <li><a href="#">ALBUMES</a>
+  <ul>
+      <li><a href="#">VIAJES</a> 
+	<ul>
+	   <li><a href="https://horatest56.github.io/docente_82yewh83/proy_GPT_01/index.html?archfoto=fotos.csv" target = '_blank'>BALTICO</a></li> 
+      <li class="listahsw5"><a href="#">FRANCIA</a></li>
+ </ul>    
+      <li class="listahsw5"><a href="#">PERSONALES</a></li>
+      <li class="listahsw5"><a href="#">VARIOS</a></li> 
+</ul>    
+ 
+
+
+
+  <li><a href="#">BIBLIOTECA</a>
+    <ul>
+      <li class="listahsw5"><a href="#">LAYOUT GENERAL</a></li>
+        <li><a href="#">DOCUMENTOS</a>            
+          <ul>
+            <li><a href="{{ url_for('download', filename="LAYOUT.pdf") }}" target = '_blank'>LAYOUT SERVIDORES</a></li>      
+            <li><a href="{{ url_for('download', filename="TANGO.pdf") }}" target = '_blank'>MANUAL TANGO</a></li>              
+            <li><a href="{{ url_for('download', filename="bases_TC.xlsx") }}" target = '_blank'>BASES TC</a></li>
+            <li><a href="#">PROPUESTAS MAKE</a>            
+              <ul>                                  
+                <li class="listahsw7"><a href="{{ url_for('download', filename="4_NOs.png") }}" target = '_blank'>4 NOs</a></li>
+                <li><a href="{{ url_for('download', filename="aceptado.jpg") }}" target = '_blank'>ACEPTADO</a></li>                      
+                <li><a href="{{ url_for('download', filename="team_dev_stages.jpg") }}" target = '_blank'>TEAM Stages</a></li>              <li><a href="{{ url_for('download', filename="cadena_comunicacion.jpg") }}" target = '_blank'>CADENA COMUNICAC.</a></li> 
+                <li><a href="{{ url_for('download', filename="REGLAS DE TRABAJO.pdf") }}" target = '_blank'>REGLAS de TRABAJO 2019</a></li>
+              </ul>
+            </li>  
+          </ul>  
+         </li>   
+
+      <li><a href="#">FAVORITOS</a>
+        <ul>
+            <li><a href="{{ url_for('procfav', flag2="1") }}">INTERES GENERAL</a></li>  
+            {% if m1 == 'hsw' %}
+            <li><a href="{{ url_for('procfav', flag2="2") }}">ANALISIS</a></li>                              
+            {% else %}    
+            <li class='listahsw5'><a href="{{ url_for('procfav', flag2="2") }}">ANALISIS</a></li>                  
+            {% endif %}
+        </ul>  
+      </li>   
+      
+
+      <li><a href="#">DOC. WEB</a>                  
+         <ul> 
+            <li><a href="https://berthub.eu/articles/posts/reverse-engineering-source-code-of-the-biontech-pfizer-vaccine/" target = '_blank'>COVID RNA/MRNA</a></li>      
+            <li><a href="https://www.youtube.com/watch?v=U685DR19XyY" target = '_blank'>RELATIVIDAD ESPECIAL</a></li> 
+            <li><a href="https://www.youtube.com/watch?v=kS4ECdzONfE" target = '_blank'>EFECTO FOTOELECTRICO</a></li> 
+            <li><a href="https://en.wikipedia.org/wiki/Diffusion_of_innovations" target = '_blank'>TEORIA DIFUSION INNOVACIONES</a></li> 
+            <li><a href="https://artsandculture.google.com/explore" target = '_blank'>ARTE x Google</a></li> 
+         </ul>   
+      </li>                 
+    </ul>
+  </li>
+
+
+  <li><a href="#">UTILIDADES</a>
+    <ul>
+      <li><a href="#">SHUTDOWN</a></li>
+      <li><a href="#">LOGS</a></li>      
+    </ul>
+  </li>
+
+
+
+  <li><a href="{{ url_for('logout') }}">LOGOUT</a></li>
+</ul>
+</nav>
+
+
+
+
+
+
+
+
+
+<!-- jQuery -->
+    <script type="text/javascript" src="js/jquery.js"></script>
+
+    <!-- SmartMenus jQuery plugin -->
+    <script type="text/javascript" src="js/jquery.smartmenus.js"></script>
+
+    <!-- SmartMenus jQuery init -->
+    <script type="text/javascript">
+      $(function() {
+        $('#main-menu').smartmenus({
+          subMenusSubOffsetX: 1,
+          subMenusSubOffsetY: -8
+        });
+      });
+    </script>
+
+
+<div class="container">
+  <img src="images/fondo02.jpg" alt="Notebook" style="width:100%;">
+  <div class="content">
+    <h1>RESUMEN</h1>
+    <p>Datos TC y TANGO: Se consultan en linea - Datos de GESTION, se actualizan cuando se ejecuta el LOGIN </p>
+    <p>Datos INTRANET: Control EXTERNO, se actualiza en linea. Control Nodos Internos y Usuarios, se actualizan con el LOGIN </p> 
+  </div>
+</div>
+
+
+</body>
+</html>
