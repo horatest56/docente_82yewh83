@@ -1,7 +1,7 @@
 foto,texto,descripcion
 "images/C_handb.jpg","Manual de lenguaje C","C Avanzado <br> Estructuras <br> Sintaxis <br><br> <iframe src="pdfs/c-handbook.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
-"images/next_handb.png","Manual de NEXT","NEXT todo lo que hay que saber <br> - Estructuras <br> - Sintaxis <br><br> <iframe src="pdfs/next-handbook.pdf" style="width: 100%; height: auto;" title="Visor PDF"></iframe>"
-"images/sql_handb.jfif","Manual de SQL","SQL Handbook <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/sql-handbook.pdf" style="width: 100%; height: auto;" title="Visor PDF"></iframe>"
+"images/next_handb.png","Manual de NEXT","NEXT todo lo que hay que saber <br> - Estructuras <br> - Sintaxis <br><br> <iframe src="pdfs/next-handbook.pdf" style="width: 100%; height: 400px;" title="Visor PDF"></iframe>"
+"images/sql_handb.jfif","Manual de SQL","SQL Handbook <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/sql-handbook.pdf" style="width: 100%; height: 500px;" title="Visor PDF"></iframe>"
 
 
 
