@@ -2,6 +2,15 @@ foto,texto,descripcion
 "images/C_handb.jpg","Manual de lenguaje C","C Avanzado <br> Estructuras <br> Sintaxis <br><br> <iframe src="pdfs/c-handbook.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
 "images/next_handb.png","Manual de NEXT","NEXT todo lo que hay que saber <br> - Estructuras <br> - Sintaxis <br><br> <iframe src="pdfs/next-handbook.pdf" style="width: 100%; height: 400px;" title="Visor PDF"></iframe>"
 "images/sql_handb.jfif","Manual de SQL","SQL Handbook <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/sql-handbook.pdf" style="width: 100%; height: 500px;" title="Visor PDF"></iframe>"
+"images/15_python_packages.JPG","Best Python Packages","BEST Python Packages <br> - Más Populares <br> - Pandas <br> - Scraping <br><br> <iframe src="pdfs/15_Python_Packages.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
+"images/sql_handb.jfif","Manual de SQL","SQL Handbook <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/sql-handbook.pdf" style="width: 100%; height: 500px;" title="Visor PDF"></iframe>"
+"images/CSS_Grids.JPG","CSS Grids","CSS Grids <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/CSS_Grid.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
+"images/financial.JPG","Manual Financiero","FINANZAS <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/financial.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
+"images/pandas_tricks.JPG","Secretos de PANDAS","Dominar PANDAS <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/Pandas_tricks.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
+"images/selenium.JPG","SELENIUM","SELENIUM <br> - Control Navegadores <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/selenium.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
+"images/sql_lite.JPG","Manual de SQL LITE","SQL LITE <br> - Estructuras <br> - Sintaxis <br> - Anidamientos <br><br> <iframe src="pdfs/SQLite_commands.pdf" style="width: 100%; height: 600px;" title="Visor PDF"></iframe>"
+
+
 
 
 
