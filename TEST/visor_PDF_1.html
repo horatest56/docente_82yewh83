@@ -148,14 +148,14 @@
     }
 
     // Cargar el visor integrado al iniciar
-    renderizarPDF('./', 'visor-inline');
+    renderizarPDF('./selenium.pdf', 'visor-inline');
 
     // Funciones para la Modal
     let modalCargado = false;
     function abrirModal() {
       document.getElementById('pdf-modal').classList.add('active');
       if (!modalCargado) {
-        renderizarPDF('./', 'visor-modal');
+        renderizarPDF('./selenium.pdf', 'visor-modal');
         modalCargado = true;
       }
     }
