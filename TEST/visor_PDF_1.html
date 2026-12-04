@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor PDF Responsive</title>
+  <!-- Cargamos PDF.js desde CDN (sin API keys) -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 20px; background: #f4f4f9; color: #333; }
+
+    /* Contenedor escrolleable integrado en la página */
+    .pdf-wrapper {
+      max-width: 850px;
+      margin: 20px auto;
+      background: #2b2b2b;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #1e1e1e;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .pdf-toolbar a, .btn {
+      background: #0066ff;
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .pdf-toolbar a:hover, .btn:hover { background: #0052cc; }
+
+    /* Área donde se apilan las páginas */
+    .pdf-scroll-area {
+      height: 75vh; /* Altura responsive */
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pdf-scroll-area canvas {
+      width: 100% !important; /* Hace que cada hoja sea 100% responsive */
+      height: auto !important;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Estilos para la Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 1000;
+      padding: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content { width: 100%; max-width: 900px; }
+    .btn-close { background: #e53935; margin-left: 8px; }
+    .btn-close:hover { background: #c62828; }
+  </style>
+</head>
+<body>
+
+  <!-- OPCIÓN A: Botón para abrir en Modal -->
+  <div style="text-align: center; margin-bottom: 20px;">
+    <button class="btn" onclick="abrirModal()">Ver documento en Modal</button>
+  </div>
+
+  <!-- OPCIÓN B: Visor escrolleable dentro de la página -->
+  <div class="pdf-wrapper">
+    <div class="pdf-toolbar">
+      <span>Documento.pdf</span>
+      <a href="./selenium.pdf" download>Descargar PDF</a>
+    </div>
+    <div id="visor-inline" class="pdf-scroll-area"></div>
+  </div>
+
+  <!-- Estructura de la Modal -->
+  <div id="pdf-modal" class="modal-overlay" onclick="cerrarModal(event)">
+    <div class="modal-content pdf-wrapper" onclick="event.stopPropagation()">
+      <div class="pdf-toolbar">
+        <span>Vista previa</span>
+        <div>
+          <a href="./selenium.pdf" download>Descargar</a>
+          <button class="btn btn-close" onclick="cerrarModal()">Cerrar</button>
+        </div>
+      </div>
+      <div id="visor-modal" class="pdf-scroll-area" style="height: 80vh;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Ruta a tu archivo PDF (debe estar en el mismo servidor o permitir CORS)
+    const URL_PDF = './';
+
+    // Configuramos el worker de PDF.js
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+
+    async function renderizarPDF(url, contenedorId) {
+      const contenedor = document.getElementById(contenedorId);
+      contenedor.innerHTML = '<p style="color:white;">Cargando documento...</p>';
+
+      try {
+        const pdf = await pdfjsLib.getDocument(url).promise;
+        contenedor.innerHTML = ''; // Limpiamos mensaje de carga
+
+        // Renderizamos todas las páginas una debajo de otra
+        for (let numPagina = 1; numPagina <= pdf.numPages; numPagina++) {
+          const pagina = await pdf.getPage(numPagina);
+          // Escala 1.5 o 2 asegura buena nitidez en pantallas Retina/celulares
+          const viewport = pagina.getViewport({ scale: 1.5 });
+
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          contenedor.appendChild(canvas);
+
+          await pagina.render({
+            canvasContext: context,
+            viewport: viewport
+          }).promise;
+        }
+      } catch (error) {
+        contenedor.innerHTML = '<p style="color:#ff8a80;">Error al cargar el PDF. Verificá la ruta del archivo.</p>';
+        console.error(error);
+      }
+    }
+
+    // Cargar el visor integrado al iniciar
+    renderizarPDF('./', 'visor-inline');
+
+    // Funciones para la Modal
+    let modalCargado = false;
+    function abrirModal() {
+      document.getElementById('pdf-modal').classList.add('active');
+      if (!modalCargado) {
+        renderizarPDF('./', 'visor-modal');
+        modalCargado = true;
+      }
+    }
+
+    function cerrarModal() {
+      document.getElementById('pdf-modal').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
