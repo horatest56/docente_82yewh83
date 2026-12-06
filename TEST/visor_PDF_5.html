@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arboreto - Documento PDF</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 20px; background: #f4f4f9; color: #333; }
+
+    /* Contenedor escrolleable */
+    .pdf-wrapper {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #2b2b2b;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #1e1e1e;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .pdf-toolbar a, .btn {
+      background: #0066ff;
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .pdf-toolbar a:hover, .btn:hover { background: #0052cc; }
+
+    /* Visor PDF Responsive */
+    .pdf-container {
+      width: 100%;
+      height: 75vh;
+      background: #525659;
+    }
+
+    .pdf-container object {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Mensaje de respaldo para celulares que no soportan PDF incrustado */
+    .pdf-fallback {
+      padding: 40px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Estilos para la Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 1000;
+      padding: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content { width: 100%; max-width: 900px; }
+    .btn-close { background: #e53935; margin-left: 8px; }
+    .btn-close:hover { background: #c62828; }
+  </style>
+</head>
+<body>
+
+  <!-- Botón para abrir en Modal -->
+  <div style="text-align: center; margin-bottom: 20px;">
+    <button class="btn" onclick="document.getElementById('pdf-modal').classList.add('active')">
+      Ver documento en Modal
+    </button>
+  </div>
+
+  <!-- Visor escrolleable integrado -->
+  <div class="pdf-wrapper">
+    <div class="pdf-toolbar">
+      <span>selenium.pdf</span>
+      <a href="selenium.pdf" download>Descargar PDF</a>
+    </div>
+    <div class="pdf-container">
+      <object data="selenium.pdf#view=FitH" type="application/pdf">
+        <div class="pdf-fallback">
+          <p>Tu navegador móvil no permite previsualizar el PDF directamente aquí.</p>
+          <a href="selenium.pdf" target="_blank" class="btn">Abrir selenium.pdf en pantalla completa</a>
+        </div>
+      </object>
+    </div>
+  </div>
+
+  <!-- Estructura de la Modal -->
+  <div id="pdf-modal" class="modal-overlay" onclick="this.classList.remove('active')">
+    <div class="modal-content pdf-wrapper" onclick="event.stopPropagation()">
+      <div class="pdf-toolbar">
+        <span>selenium.pdf</span>
+        <div>
+          <a href="selenium.pdf" download>Descargar</a>
+          <button class="btn btn-close" onclick="document.getElementById('pdf-modal').classList.remove('active')">Cerrar</button>
+        </div>
+      </div>
+      <div class="pdf-container" style="height: 80vh;">
+        <object data="selenium.pdf#view=FitH" type="application/pdf">
+          <div class="pdf-fallback">
+            <p>Tu navegador móvil no permite previsualizar el PDF directamente aquí.</p>
+            <a href="selenium.pdf" target="_blank" class="btn">Abrir selenium.pdf</a>
+          </div>
+        </object>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
