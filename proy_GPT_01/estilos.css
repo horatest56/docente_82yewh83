@@ -19,7 +19,8 @@
 .card_pdf {
   position: relative;
   display: inline-block;
-  max-width: 100%;
+  width: 100%;
+  height: 200px;
 }
 
 .card_pdf1 img {
@@ -27,6 +28,24 @@
   width: 100%;
   height: 200px;
 }
+
+.visor-pdf {
+    width: 100%;
+    height: 600px;
+    background: url('images/fondo_pdf.jpg') center/cover no-repeat;
+  }
+
+  /* Imagen distinta si el navegador NO soporta incrustar el PDF */
+  .sin-visor {
+    width: 100%;
+    height: 100%;
+    background: url('images/fondo_pdf.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
 
 /*----------------------------------------------------------
     RESET
