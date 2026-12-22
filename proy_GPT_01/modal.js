@@ -13,6 +13,7 @@ const tituloModal = document.getElementById("tituloModal");
 const textoModal = document.getElementById("textoModal");
 const infoModal = document.getElementById("infoModal");
 const pantallaFoto = document.getElementById("pantallaFoto");
+const archivo = params.get("archfoto"); // "fotos.csv"
 
 /*==========================================================
     CLICK SOBRE LAS FOTOS DEL ALBUM
@@ -22,6 +23,8 @@ galeria.addEventListener("click", function(event) {
     const foto = event.target.closest(".foto");
 
     if (!foto) return;
+
+    if (archivo === "fotosdoc.csv") return;
 
     abrirModal(event);
 });
