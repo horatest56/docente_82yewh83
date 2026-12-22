@@ -13,6 +13,7 @@ const tituloModal = document.getElementById("tituloModal");
 const textoModal = document.getElementById("textoModal");
 const infoModal = document.getElementById("infoModal");
 const pantallaFoto = document.getElementById("pantallaFoto");
+const params = new URLSearchParams(window.location.search);
 const archivo = params.get("archfoto"); // "fotos.csv"
 
 /*==========================================================
