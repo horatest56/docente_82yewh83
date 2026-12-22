@@ -13,8 +13,8 @@ const tituloModal = document.getElementById("tituloModal");
 const textoModal = document.getElementById("textoModal");
 const infoModal = document.getElementById("infoModal");
 const pantallaFoto = document.getElementById("pantallaFoto");
-const params = new URLSearchParams(window.location.search);
-const archivo = params.get("archfoto"); // "fotos.csv"
+const params1 = new URLSearchParams(window.location.search);
+const archivo1 = params1.get("archfoto"); // "fotos.csv"
 
 /*==========================================================
     CLICK SOBRE LAS FOTOS DEL ALBUM
@@ -25,7 +25,7 @@ galeria.addEventListener("click", function(event) {
 
     if (!foto) return;
 
-    if (archivo == 'fotosdoc.csv') return; 
+    if (archivo1 == 'fotosdoc.csv') return; 
 
     abrirModal(event);
 });
