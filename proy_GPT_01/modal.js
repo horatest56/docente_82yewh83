@@ -25,7 +25,7 @@ galeria.addEventListener("click", function(event) {
 
     if (!foto) return;
 
-    if (archivo === 'fotosdoc.csv') return;
+    /* if (archivo === 'fotosdoc.csv') return; */
 
     abrirModal(event);
 });
