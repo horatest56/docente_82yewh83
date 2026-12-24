@@ -180,7 +180,7 @@ async function abrirInfo(
 
 
         fechaInfo.textContent =
-            "No se pudieron leer los metadatos.";
+            "Sin metadatos.";
 
         ubicacionInfo.textContent =
             "No disponible.";
@@ -263,7 +263,7 @@ function procesarEXIF(exif) {
     else {
 
         ubicacionInfo.textContent =
-            "La fotografía no contiene ubicación GPS.";
+            "Sin GPS.";
 
     }
 
