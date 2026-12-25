@@ -8,7 +8,7 @@
 
     <title>Álbum de Fotos</title>
 
-    <link rel="stylesheet" href="estilos.css?v=18">
+    <link rel="stylesheet" href="estilos.css?v=19">
 
 </head>
 
@@ -18,7 +18,7 @@
 
     <button onclick="salir()">Inicio</button>
     <button>Buscar</button>
-    <button>Favoritos</button>
+    <button id="btnColumnas">Columnas</button>
     <button id="btnAyuda" type="button"> Info</button>
 
 </header>
@@ -123,6 +123,22 @@
 <script src="album.js?v=3"></script>
 <script src="info.js?v=2"></script>
 <script src="ayuda.js?v=10"></script>
+
+<script>
+const btnColumnas = document.getElementById("btnColumnas");
+const galeria = document.getElementById("galeria");
+
+let cantidadColumnas = 1;
+btnColumnas.addEventListener("click", function () {
+    cantidadColumnas++;
+    if (cantidadColumnas > 5) {
+        cantidadColumnas = 1;
+    }
+    galeria.style.gridTemplateColumns =
+        `repeat(${cantidadColumnas}, 1fr)`;
+});
+</script>
+
 
 
 <script>

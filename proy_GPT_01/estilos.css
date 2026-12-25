@@ -136,9 +136,9 @@ header button{
     display:grid;
 
 /*    grid-template-columns:
-        repeat(auto-fit,minmax(520px,1fr));  */
-grid-template-columns:
-    repeat(auto-fit,minmax(var(--ancho-card),1fr));
+        repeat(auto-fit,minmax(520px,1fr));   Este es el primer comentario */
+/* grid-template-columns:
+    repeat(auto-fit,minmax(var(--ancho-card),1fr)); Segundo comentario 25.12.26 */
 
     gap:20px;
 
