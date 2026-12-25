@@ -1,5 +1,7 @@
 "use strict";
 
+if (window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768) return ;
+
 /*==========================================================
     MOSTRAR / OCULTAR DESCRIPCIONES
 ==========================================================*/
@@ -12,11 +14,11 @@ btnAyuda.addEventListener("click", function() {
 
     if (document.body.classList.contains("mostrarDescripciones")) {
 
-        btnAyuda.textContent = "Ocultar ayuda";
+        btnAyuda.textContent = "Ocultar Info";
 
     } else {
 
-        btnAyuda.textContent = "Ayuda";
+        btnAyuda.textContent = "Info";
 
     }
 
