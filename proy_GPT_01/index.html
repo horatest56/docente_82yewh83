@@ -122,8 +122,9 @@
 <script src="modal.js?v=15"></script>
 <script src="album.js?v=3"></script>
 <script src="info.js?v=2"></script>
-<script src="ayuda.js?v=1"></script>
-
+if (window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768) {
+	<script src="ayuda.js?v=2"></script>
+    }
 
 <script>
 
