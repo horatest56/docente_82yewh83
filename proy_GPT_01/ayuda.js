@@ -7,10 +7,10 @@
 
 const btnAyuda = document.getElementById("btnAyuda");
 
-if (!window.matchMedia(
+/* if (!window.matchMedia(
     "(pointer: coarse) and (max-width: 900px)").matches) {
     return;
-}
+} */
  
 
 btnAyuda.addEventListener("click", function() {
