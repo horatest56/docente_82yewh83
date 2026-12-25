@@ -1,26 +1,39 @@
+
 "use strict";
 
-/*==========================================================
-    CAMBIAR CANTIDAD DE COLUMNAS
-==========================================================*/
+(function () {
 
-const btnColumnas = document.getElementById("btnColumnas");
-const galeria = document.getElementById("galeria");
+    const boton = document.getElementById("btnColumnas");
+    const contenedor = document.getElementById("galeria");
 
-let cantidadColumnas = 1;
-
-btnColumnas.addEventListener("click", function() {
-
-    // Pasar a la siguiente cantidad
-    cantidadColumnas++;
-
-    // Después de 4, volver a 1
-    if (cantidadColumnas > 4) {
-        cantidadColumnas = 1;
+    if (!boton || !contenedor) {
+        console.error("No se encontró el botón o la galería.");
+        return;
     }
 
-    // Aplicar la cantidad de columnas
-    galeria.style.gridTemplateColumns =
-        `repeat(${cantidadColumnas}, minmax(0, 1fr))`;
+    let cantidad = 1;
 
-});
+    function aplicarColumnas() {
+        contenedor.style.gridTemplateColumns =
+            `repeat(${cantidad}, minmax(0, 1fr))`;
+
+        boton.textContent = "Columnas: " + cantidad;
+    }
+
+    // Estado inicial
+    aplicarColumnas();
+
+    // Cambiar entre 1, 2, 3 y 4 columnas
+    boton.addEventListener("click", function () {
+
+        cantidad++;
+
+        if (cantidad > 4) {
+            cantidad = 1;
+        }
+
+        aplicarColumnas();
+
+    });
+
+})();
