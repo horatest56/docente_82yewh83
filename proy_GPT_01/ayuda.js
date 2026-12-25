@@ -1,15 +1,20 @@
 "use strict";
 
-/* if !(window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768) return ; */
-
-if !(window.matchMedia("(pointer: coarse)").matches) return ;
-
+// Detectar si es una pantalla pequeña
+function esCelular() {
+    return window.matchMedia("(max-width: 600px)").matches;
+}
 
 /*==========================================================
     MOSTRAR / OCULTAR DESCRIPCIONES
 ==========================================================*/
 
 const btnAyuda = document.getElementById("btnAyuda");
+
+    // En notebook no hacer nada
+    if (!esCelular()) {
+        return;
+    }
 
 btnAyuda.addEventListener("click", function() {
 
