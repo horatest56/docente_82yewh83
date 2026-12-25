@@ -1,9 +1,5 @@
 "use strict";
 
-// Detectar si es una pantalla pequeña
-function esCelular() {
-    return window.matchMedia("(max-width: 600px)").matches;
-}
 
 /*==========================================================
     MOSTRAR / OCULTAR DESCRIPCIONES
@@ -11,10 +7,11 @@ function esCelular() {
 
 const btnAyuda = document.getElementById("btnAyuda");
 
-    // En notebook no hacer nada
-    if (!esCelular()) {
-        return;
-    }
+if (!window.matchMedia(
+    "(pointer: coarse) and (max-width: 900px)").matches) {
+    return;
+}
+ 
 
 btnAyuda.addEventListener("click", function() {
 
