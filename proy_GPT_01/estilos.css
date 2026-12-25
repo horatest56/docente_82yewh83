@@ -233,9 +233,32 @@ grid-template-columns:
 }
 
 .descripcion{
-
     display:none;
+}
 
+/*==========================================================
+    MOSTRAR DESCRIPCIONES CON AYUDA
+==========================================================*/
+
+body.mostrarDescripciones .card .descripcion {
+    display: block;
+    position: static;
+    padding: 12px 14px;
+    background: white;
+    color: #222;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* El título vuelve al flujo normal de la tarjeta */
+
+body.mostrarDescripciones .card .texto {
+    position: static;
+    padding: 12px 14px;
+    color: #222;
+    background: #eeeeee;
+    max-height: none;
+    overflow: visible;
 }
 
 /*----------------------------------------------------------
