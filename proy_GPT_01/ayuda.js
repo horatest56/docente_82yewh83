@@ -2,7 +2,7 @@
 
 /* if !(window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768) return ; */
 
-if (window.innerWidth > 768) return ;
+if !(window.matchMedia("(pointer: coarse)").matches) return ;
 
 
 /*==========================================================
